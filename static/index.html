@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CareDesk | Hospital Management Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">✚</div><div><strong>CareDesk</strong><small>HOSPITAL SYSTEM</small></div></div>
+      <div class="nav-label">WORKSPACE</div>
+      <a class="nav-item active" href="#overview"><span>▦</span> Overview</a>
+      <a class="nav-item" href="#patients"><span>♙</span> Patients</a>
+      <a class="nav-item" href="#assistant"><span>✧</span> GenAI Assistant <em>NEW</em></a>
+      <div class="sidebar-bottom">
+        <div class="demo-note"><span class="dot"></span><div><b>Demo environment</b><small>Synthetic records only</small></div></div>
+        <div class="user"><div class="avatar">DR</div><div><b>Demo Reception</b><small>Hospital staff</small></div></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><div class="eyebrow">MONDAY · DEMO WORKSPACE</div><h1>Hospital overview</h1></div>
+        <div class="top-actions"><span class="secure"><span>●</span> Local demo</span><div class="avatar">DR</div></div>
+      </header>
+
+      <section class="welcome">
+        <div><div class="eyebrow light">CARE OPERATIONS</div><h2>Good day, team <span>✦</span></h2><p>Here’s a snapshot of your hospital workspace.</p></div>
+        <div class="welcome-icon">✚</div>
+      </section>
+
+      <section id="overview" class="stats">
+        <article class="stat-card"><div class="stat-top"><span>Total patients</span><span class="stat-icon blue">♙</span></div><strong id="totalPatients">—</strong><small>Registered demo records</small></article>
+        <article class="stat-card"><div class="stat-top"><span>Data environment</span><span class="stat-icon green">⌁</span></div><strong class="stat-word">Synthetic</strong><small>Safe sample data</small></article>
+        <article class="stat-card"><div class="stat-top"><span>GenAI connection</span><span class="stat-icon purple">✧</span></div><strong class="stat-word" id="genaiStatus">Not tested</strong><small>Configured through server settings</small></article>
+      </section>
+
+      <section id="patients" class="panel">
+        <div class="panel-heading"><div><div class="eyebrow">PATIENT DIRECTORY</div><h3>Patient records</h3><p>Search existing sample records or register a new demo patient.</p></div><button class="primary" id="openForm">＋ Add patient</button></div>
+        <div class="toolbar"><input id="search" type="search" placeholder="Search by patient name or ID…"><span id="patientCount" class="muted"></span></div>
+        <div class="table-wrap"><table><thead><tr><th>PATIENT</th><th>PATIENT ID</th><th>AGE</th><th>GENDER</th><th>PHONE</th></tr></thead><tbody id="patientRows"><tr><td colspan="5">Loading records…</td></tr></tbody></table></div>
+      </section>
+
+      <section id="assistant" class="panel assistant-panel">
+        <div class="assistant-heading"><div class="ai-icon">✧</div><div><div class="eyebrow">CONNECTED INTELLIGENCE</div><h3>Healthcare GenAI assistant</h3><p>Send an analytics question to your separate Healthcare GenAI application.</p></div><span class="connection-pill"><i></i> API integration</span></div>
+        <div class="notice"><b>Demo safety:</b> Use synthetic, non-identifying questions only. Do not enter real patient details or protected health information.</div>
+        <label for="question">Ask a healthcare analytics question</label>
+        <textarea id="question" rows="3" placeholder="Example: What is the readmission rate?"></textarea>
+        <div class="assistant-footer"><span class="muted">Your question is sent through this app's backend. The API key is not exposed in the browser.</span><button class="primary" id="askButton">Ask Healthcare GenAI <span>→</span></button></div>
+       <div id="answerBox" class="answer-box hidden">
+  <div class="answer-title">HEALTHCARE ANALYTICS</div>
+  <div id="genaiMetrics" class="genai-metrics"></div>
+  <div id="answerText" class="genai-summary"></div>
+</div>
+      </section>
+      <footer>CareDesk demo · Built for learning API integration · No real patient data</footer>
+    </main>
+  </div>
+
+  <dialog id="patientDialog">
+    <form id="patientForm" method="dialog">
+      <div class="dialog-head"><div><div class="eyebrow">NEW RECORD</div><h3>Register demo patient</h3></div><button type="button" class="close" id="closeForm">×</button></div>
+      <label>Full name<input name="full_name" required minlength="2" maxlength="100" placeholder="e.g. Ananya Rao"></label>
+      <div class="form-grid"><label>Age<input name="age" type="number" min="0" max="120" required placeholder="34"></label><label>Gender<select name="gender"><option>Female</option><option>Male</option><option>Other</option></select></label></div>
+      <label>Phone (synthetic)<input name="phone" maxlength="25" placeholder="9000000000"></label>
+      <div class="dialog-actions"><button type="button" class="secondary" id="cancelForm">Cancel</button><button class="primary" type="submit">Save patient</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
